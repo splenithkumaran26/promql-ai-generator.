@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 15s  # Default scrape interval
+  scrape_timeout: 10s   # Timeout for scrapes
+  evaluation_interval: 15s  # Rule evaluation interval
+
+# Scrape configurations
+scrape_configs:
+  # Scrape Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          env: 'development'  # Optional label for organization
+
+  # Scrape Node Exporter
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['node-exporter:9100']
+        labels:
+          env: 'development'
