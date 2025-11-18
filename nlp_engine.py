@@ -4,8 +4,11 @@ import requests
 import base64
 import mimetypes
 from jsonschema import validate, ValidationError
-
-API_KEY = "AIzaSyC5XMc0x1LYj5PmXgyqooT4Ir_RuKjhk-M" 
+import streamlit as st
+try:
+    API_KEY = st.secrets["GEMINI_API_KEY"]
+except KeyError:
+    API_KEY = "" # Fallback if secret isn't set, will cause an error
 
 API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key={API_KEY}"
 HEADERS = {'Content-Type': 'application/json'}
